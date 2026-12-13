@@ -245,3 +245,38 @@
     letter-spacing: 0.16em;
   }
 }
+
+@media (max-width: 640px) {
+  .header-main {
+    height: 56px;
+  }
+
+  .header-brand__name {
+    font-size: 0.92rem;
+    letter-spacing: 0.28em;
+  }
+
+  .header-brand__sub {
+    font-size: 0.48rem;
+    letter-spacing: 0.22em;
+  }
+
+  .header-ticker {
+    display: none;
+  }
+
+  .header-subbar__inner {
+    padding-block: 0.28rem;
+  }
+
+  .mode-pill {
+    padding: 0.34rem 0.85rem;
+    font-size: 0.62rem;
+  }
+
+  .cart-btn {
+    padding: 0.36rem 0.65rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
+}

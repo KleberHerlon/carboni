@@ -103,6 +103,13 @@
   overflow: visible;
 }
 
+@media (max-width: 420px) {
+  .dial-emblem {
+    width: 82px;
+    height: 82px;
+  }
+}
+
 @media (min-width: 768px) {
   .dial-emblem {
     width: 106px;

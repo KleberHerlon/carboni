@@ -10,7 +10,7 @@
 
 .drawer-panel {
   width: min(440px, 100vw);
-  height: 100%;
+  height: 100dvh;
   background-color: var(--surface);
   color: var(--ink);
   border-left: 1px solid var(--border-strong);
@@ -169,11 +169,23 @@
 }
 
 .drawer-footer {
-  padding: 1.25rem 1.5rem 1.5rem;
+  padding: 1.25rem 1.5rem max(1.5rem, env(safe-area-inset-bottom));
   border-top: 1px solid var(--border-strong);
   display: grid;
   gap: 0.65rem;
   background: color-mix(in srgb, var(--bg) 50%, var(--surface));
+}
+
+@media (max-width: 600px) {
+  .qty-stepper button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .drawer-close {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 .summary-row {

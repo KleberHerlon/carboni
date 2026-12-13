@@ -124,7 +124,7 @@ export const HeroTwilight: React.FC = () => {
         <div className="hero-pane hero-pane--luz">
           <img
             src="/images/hero-luz.jpg"
-            alt="Linho claro, camomila, jasmim, conchas, eucalipto, vela creme e sabonete claro Carboni Luz"
+            alt="Vela escultural Guardiã da Luz em cera marfim acesa sobre areia clara em tigela de travertino com flores brancas, eucalipto, conchas e pequenas chamas"
             className="hero-pane__bg"
           />
           <div className="hero-pane__scrim" aria-hidden="true" />

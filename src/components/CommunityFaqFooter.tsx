@@ -157,7 +157,7 @@ export const Footer: React.FC = () => (
               <a href="#colecoes">Coleções Luz &amp; Trevas</a>
             </li>
             <li>
-              <a href="#caixa-ritual">Caixa Ritual Trevas</a>
+              <a href="#caixa-ritual">Caixas Rituais (Luz &amp; Trevas)</a>
             </li>
             <li>
               <a href="#kits">Kits Duos</a>
@@ -166,7 +166,7 @@ export const Footer: React.FC = () => (
               <a href="#quiz">Quiz Olfativo</a>
             </li>
             <li>
-              <a href="#historia">História &amp; Variações</a>
+              <a href="#historia">História</a>
             </li>
           </ul>
         </div>

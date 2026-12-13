@@ -8,7 +8,7 @@ import { SignatureBoxSection } from './components/SignatureBoxSection';
 import { CollectionsSection } from './components/CollectionsSection';
 import { KitsDuosSection } from './components/KitsDuosSection';
 import { RitualsSection, ScienceSection } from './components/RitualsAndScienceSection';
-import { HistorySection, VariationsSection } from './components/HistoryAndVariationsSection';
+import { HistorySection } from './components/HistoryAndVariationsSection';
 import {
   TestimonialsSection,
   SampleCaptureSection,
@@ -34,7 +34,6 @@ export const App: React.FC = () => {
           <RitualsSection />
           <ScienceSection />
           <HistorySection />
-          <VariationsSection />
           <TestimonialsSection />
           <SampleCaptureSection />
           <FaqSection />

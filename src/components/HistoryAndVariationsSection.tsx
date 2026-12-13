@@ -1,5 +1,4 @@
 import React from 'react';
-import { VARIATIONS } from '../data/catalog';
 import './HistoryAndVariationsSection.css';
 
 export const HistorySection: React.FC = () => (
@@ -51,42 +50,6 @@ export const HistorySection: React.FC = () => (
             <span className="history-metric__label">Nigredo &amp; Albedo</span>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-);
-
-export const VariationsSection: React.FC = () => (
-  <section id="variacoes" className="section section--bordered">
-    <div className="container">
-      <div className="section-head">
-        <span className="eyebrow">Iconografia do Selo</span>
-        <h2 className="heading-lg">Quatro variações, uma travessia</h2>
-        <p className="lead">
-          Quatro leituras do mesmo selo circular — sempre com o C de diamante e carvão, o eclipse central, Saturno com anel e uma única lua crescente.
-        </p>
-        <div className="alchemical-divider" aria-hidden="true">
-          <span>&#10022;</span>
-        </div>
-      </div>
-
-      <div className="variations-grid">
-        {VARIATIONS.map((item, idx) => (
-          <article
-            key={item.roman}
-            className={`variation-card ${idx === 0 ? 'variation-card--active' : ''}`}
-          >
-            <div className="variation-card__media">
-              <img src={item.image} alt={item.alt} loading="lazy" />
-            </div>
-            <div className="variation-card__body">
-              <span className="variation-card__roman">Variação {item.roman}</span>
-              <h3 className="variation-card__title">{item.title}</h3>
-              <span className="variation-card__status">{item.status}</span>
-              <p className="variation-card__desc">{item.description}</p>
-            </div>
-          </article>
-        ))}
       </div>
     </div>
   </section>

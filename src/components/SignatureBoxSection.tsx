@@ -1,20 +1,30 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useCart } from '../context/CartContext';
-import { SIGNATURE_BOX, formatBRL } from '../data/catalog';
+import { useTheme } from '../context/ThemeContext';
+import { SIGNATURE_BOXES, type Universe, formatBRL } from '../data/catalog';
 import './SignatureBoxSection.css';
 
 export const SignatureBoxSection: React.FC = () => {
+  const { mode } = useTheme();
   const { addItem } = useCart();
+  const [selectedBox, setSelectedBox] = useState<Universe>('trevas');
+
+  useEffect(() => {
+    if (mode === 'luz') setSelectedBox('luz');
+    else if (mode === 'trevas') setSelectedBox('trevas');
+  }, [mode]);
+
+  const box = SIGNATURE_BOXES[selectedBox];
 
   const handleAddBox = () => {
     addItem(
       {
-        id: SIGNATURE_BOX.id,
-        name: SIGNATURE_BOX.name,
+        id: box.id,
+        name: box.name,
         subtitle: 'Edição numerada · 3 peças + cartão lacrado',
-        universe: 'trevas',
-        price: SIGNATURE_BOX.price,
-        image: SIGNATURE_BOX.imagePrimary,
+        universe: box.universe,
+        price: box.price,
+        image: box.imagePrimary,
       },
       true
     );
@@ -22,56 +32,92 @@ export const SignatureBoxSection: React.FC = () => {
 
   return (
     <section id="caixa-ritual" className="section section--bordered">
-      <div className="container signature-grid">
-        <div className="signature-gallery">
-          <div className="signature-frame signature-frame--main">
-            <img src={SIGNATURE_BOX.imagePrimary} alt={SIGNATURE_BOX.altPrimary} loading="lazy" />
-          </div>
-          <div className="signature-frame signature-frame--detail">
-            <img src={SIGNATURE_BOX.imageAltar} alt={SIGNATURE_BOX.altAltar} loading="lazy" />
-            <p className="signature-detail-caption">
-              <strong>Guardiã da Noite em altar de pedra</strong>
-              Vela escultural em cera preta acompanhada por tigela de mármore com gravação Carboni para queima segura sobre areia mineral.
-            </p>
+      <div className="container">
+        <div className="section-head">
+          <span className="eyebrow">Edições de Assinatura</span>
+          <h2 className="heading-lg">Caixas Rituais Luz &amp; Trevas</h2>
+          <p className="lead">
+            Escolha entre o recolhimento mineral da noite ou a claridade solar da manhã — cada caixa reúne vela escultural, vela aromática em vidro, sabonete carimbado e cartão lacrado.
+          </p>
+          <div className="alchemical-divider" aria-hidden="true">
+            <span>&#10022;</span>
           </div>
         </div>
 
-        <div className="signature-body">
-          <div>
-            <span className="eyebrow">{SIGNATURE_BOX.eyebrow}</span>
-            <h2 className="heading-xl">{SIGNATURE_BOX.name}</h2>
-            <p className="prose-muted">{SIGNATURE_BOX.subtitle}</p>
+        <div className="signature-tabs" role="group" aria-label="Escolher Caixa Ritual">
+          {(['luz', 'trevas'] as const).map((key) => {
+            const item = SIGNATURE_BOXES[key];
+            return (
+              <button
+                key={key}
+                type="button"
+                className="signature-tab"
+                aria-pressed={selectedBox === key}
+                onClick={() => setSelectedBox(key)}
+              >
+                <img src={item.imagePrimary} alt="" className="signature-tab__thumb" />
+                <span>
+                  <span className="signature-tab__eyebrow">
+                    {key === 'luz' ? 'Albedo · Manhã' : 'Nigredo · Noite'}
+                  </span>
+                  <span className="signature-tab__title">{item.name}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="signature-grid">
+          <div className="signature-gallery">
+            <div className="signature-frame signature-frame--main">
+              <img src={box.imagePrimary} alt={box.altPrimary} loading="lazy" />
+            </div>
+            <div className="signature-frame signature-frame--detail">
+              <img src={box.imageAltar} alt={box.altAltar} loading="lazy" />
+              <p className="signature-detail-caption">
+                <strong>{box.altarTitle}</strong>
+                {box.altarDesc}
+              </p>
+            </div>
           </div>
 
-          <ul className="signature-contents">
-            {SIGNATURE_BOX.contents.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <div className="signature-body">
+            <div>
+              <span className="eyebrow">{box.eyebrow}</span>
+              <h3 className="heading-xl">{box.name}</h3>
+              <p className="prose-muted">{box.subtitle}</p>
+            </div>
 
-          <div className="signature-proofs" aria-label="Diferenciais artesanais">
-            {SIGNATURE_BOX.proofs.map((proof) => (
-              <span key={proof}>{proof}</span>
-            ))}
-          </div>
+            <ul className="signature-contents">
+              {box.contents.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
 
-          <div className="signature-pricing">
-            <span className="signature-price">{formatBRL(SIGNATURE_BOX.price)}</span>
-            <span className="signature-compare">
-              Peças avulsas: {formatBRL(SIGNATURE_BOX.referenceValue)}
-            </span>
-            <span className="signature-installment">
-              ou 3× de {formatBRL(SIGNATURE_BOX.price / 3)} sem juros · Frete grátis automático
-            </span>
-          </div>
+            <div className="signature-proofs" aria-label="Diferenciais artesanais">
+              {box.proofs.map((proof) => (
+                <span key={proof}>{proof}</span>
+              ))}
+            </div>
 
-          <div className="signature-actions">
-            <button type="button" className="btn btn--primary" onClick={handleAddBox}>
-              Adicionar Caixa Ritual Trevas
-            </button>
-            <a href="#kits" className="signature-link">
-              Comparar com os Kits Duos
-            </a>
+            <div className="signature-pricing">
+              <span className="signature-price">{formatBRL(box.price)}</span>
+              <span className="signature-compare">
+                Peças avulsas: {formatBRL(box.referenceValue)}
+              </span>
+              <span className="signature-installment">
+                ou 3× de {formatBRL(box.price / 3)} sem juros · Frete grátis automático
+              </span>
+            </div>
+
+            <div className="signature-actions">
+              <button type="button" className="btn btn--primary" onClick={handleAddBox}>
+                Adicionar {box.name}
+              </button>
+              <a href="#kits" className="signature-link">
+                Comparar com os Kits Duos
+              </a>
+            </div>
           </div>
         </div>
       </div>

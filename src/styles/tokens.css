@@ -63,10 +63,22 @@
 
   /* Layout Rhythm */
   --container-max: 1240px;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-py: clamp(4.75rem, 8.5vw, 8rem);
-  --header-height: 112px;
+  --gutter: clamp(1.1rem, 4vw, 3rem);
+  --section-py: clamp(4.25rem, 8vw, 8rem);
+  --header-height: 108px;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 960px) {
+  :root {
+    --header-height: 112px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-height: 94px;
+  }
 }

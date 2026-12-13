@@ -53,10 +53,61 @@ export const formatBRL = (value: number): string =>
     currency: 'BRL',
   });
 
-export const SIGNATURE_BOX = {
+export interface SignatureBox {
+  id: string;
+  universe: Universe;
+  name: string;
+  eyebrow: string;
+  subtitle: string;
+  price: number;
+  referenceValue: number;
+  imagePrimary: string;
+  altPrimary: string;
+  imageAltar: string;
+  altAltar: string;
+  altarTitle: string;
+  altarDesc: string;
+  contents: string[];
+  proofs: string[];
+}
+
+export const SIGNATURE_BOX_LUZ: SignatureBox = {
+  id: 'caixa-ritual-luz',
+  universe: 'luz',
+  name: 'Caixa Ritual Luz',
+  eyebrow: 'Edição de Assinatura · Universo Luz · Lotes Numerados',
+  subtitle:
+    'A claridade matinal em edição cerimonial: caixa rígida marfim acetinada com tampa estampada a ouro, papel de seda claro, palha natural e três criações solares numeradas à mão.',
+  price: 268,
+  referenceValue: 318,
+  imagePrimary: '/images/caixa-ritual-luz.jpg',
+  altPrimary:
+    'Caixa rígida marfim Carboni aberta sobre travertino claro revelando a vela escultural creme Guardiã da Luz, a vela No. 01 Alvorada em vidro fosco, o sabonete claro carimbado e o cartão Cuidados & Ritual com selo de cera claro.',
+  imageAltar: '/images/vela-guardia-luz-altar.jpg',
+  altAltar:
+    'Vela escultural Guardiã da Luz em cera creme acesa sobre areia clara em tigela de travertino com flores brancas, eucalipto e conchas.',
+  altarTitle: 'Guardiã da Luz em altar de travertino',
+  altarDesc:
+    'Vela escultural em cera marfim artesanal para queima segura sobre areia clara, acompanhada por flores brancas e pequenas chamas.',
+  contents: [
+    'Vela Escultural Guardiã da Luz em cera marfim artesanal (210g)',
+    'Vela CARBONI No. 01 Alvorada em vidro fosco com pavio de madeira (190g)',
+    'Sabonete Maré Clara com carimbo central Carboni em relevo (115g)',
+    'Cartão impresso Cuidados & Ritual lacrado com selo de cera marfim',
+    'Caixa rígida marfim acetinada com selo dourado na tampa, pronta para presentear',
+  ],
+  proofs: [
+    'Lotes numerados de até 40 caixas',
+    'Vertida e carimbada à mão no ateliê',
+    'Pronta para presentear sem embalagem extra',
+  ],
+};
+
+export const SIGNATURE_BOX_TREVAS: SignatureBox = {
   id: 'caixa-ritual-trevas',
+  universe: 'trevas',
   name: 'Caixa Ritual Trevas',
-  eyebrow: 'Edição de Assinatura · Pequenos Lotes Numerados',
+  eyebrow: 'Edição de Assinatura · Universo Trevas · Lotes Numerados',
   subtitle:
     'A matéria-prima da noite em estado cerimonial: caixa rígida preta fosca com tampa estampada a ouro, papel de seda preto, palha de papel escura e três criações autorais numeradas à mão.',
   price: 268,
@@ -67,6 +118,9 @@ export const SIGNATURE_BOX = {
   imageAltar: '/images/vela-guardia-altar.jpg',
   altAltar:
     'Vela escultural Guardiã da Noite acesa sobre areia mineral em tigela de mármore escura com o selo circular Carboni gravado em dourado antigo.',
+  altarTitle: 'Guardiã da Noite em altar de pedra',
+  altarDesc:
+    'Vela escultural em cera preta acompanhada por tigela de mármore com gravação Carboni para queima segura sobre areia mineral.',
   contents: [
     'Vela Escultural Guardiã da Noite em cera negra artesanal (210g)',
     'Vela CARBONI No. 03 Âmbar & Mirra em pote âmbar com pavio de madeira (190g)',
@@ -79,6 +133,11 @@ export const SIGNATURE_BOX = {
     'Vertida e carimbada à mão no ateliê',
     'Pronta para presentear sem embalagem extra',
   ],
+};
+
+export const SIGNATURE_BOXES: Record<Universe, SignatureBox> = {
+  luz: SIGNATURE_BOX_LUZ,
+  trevas: SIGNATURE_BOX_TREVAS,
 };
 
 export const PRODUCTS: Product[] = [
@@ -373,45 +432,6 @@ export const SCIENCE_PILLARS = [
     index: 'IV',
     title: 'Ritual, Escolha e Identidade',
     text: 'Escolher deliberadamente entre Luz e Trevas transforma um hábito automático em gesto próprio. Velas e sabonetes são cosméticos e objetos de ambiente — sem promessas médicas ou terapêuticas.',
-  },
-];
-
-export const VARIATIONS = [
-  {
-    roman: 'I',
-    title: 'Alquímica',
-    status: 'Em uso no selo oficial',
-    image: '/images/variacao-1-alquimica.jpg',
-    alt: 'Variação I Alquímica do selo Carboni com C de diamante escuro e carvão, eclipse central, única lua crescente e Saturno.',
-    description:
-      'O selo da loja: o C nasce em carvão negro áspero com veios de brasa e ascende em diamante translúcido de facetas douradas finas, abraçando o eclipse, Saturno e uma única lua crescente.',
-  },
-  {
-    roman: 'II',
-    title: 'Científica',
-    status: 'Número atômico Z = 6',
-    image: '/images/variacao-2-cientifica.jpg',
-    alt: 'Variação II Científica do selo Carboni com órbitas elípticas e seis pontos dourados do átomo de carbono.',
-    description:
-      'Preserva o eclipse, Saturno e a única lua crescente, acrescentando órbitas elípticas graduadas e os seis pontos do átomo de carbono — a base química tanto da fuligem quanto do diamante.',
-  },
-  {
-    roman: 'III',
-    title: 'Filosófica',
-    status: 'Nigredo → Albedo',
-    image: '/images/variacao-3-filosofica.jpg',
-    alt: 'Variação III Filosófica do selo Carboni com geometria da pedra filosofal em linhas finas douradas.',
-    description:
-      'Sobre a mesma estrutura de uma só lua e Saturno, traça o círculo, o quadrado e o triângulo da pedra filosofal: a dissolução da matéria bruta (nigredo) até sua clarificação (albedo).',
-  },
-  {
-    roman: 'IV',
-    title: 'Histórica',
-    status: 'Astrolábio & Gravura',
-    image: '/images/variacao-4-historica.jpg',
-    alt: 'Variação IV Histórica do selo Carboni como astrolábio medieval gravado em latão envelhecido.',
-    description:
-      'Inspirada em astrolábios medievais e gravuras de manuscritos alquímicos em cobre: escalas angulares, ponteiros de latão e textura de ardósia sob o mesmo eclipse e única lua.',
   },
 ];
 

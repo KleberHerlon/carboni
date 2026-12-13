@@ -103,3 +103,9 @@
 .quiz-reset:hover {
   color: var(--gold);
 }
+
+@media (max-width: 600px) {
+  .quiz-result__actions .btn {
+    width: 100%;
+  }
+}
