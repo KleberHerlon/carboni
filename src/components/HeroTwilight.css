@@ -1,0 +1,349 @@
+.hero-twilight {
+  position: relative;
+  min-height: min(92vh, 840px);
+  padding-top: var(--header-height);
+  display: grid;
+  overflow: hidden;
+  background-color: #0b090a;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: calc(min(92vh, 840px) - var(--header-height));
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Base layer: LUZ (full bleed, revealed whenever --t < 1) */
+.hero-pane {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+}
+
+.hero-pane--luz {
+  background-color: #f4eee2;
+  color: #1f1b18;
+  z-index: 1;
+}
+
+/* Overlay layer: TREVAS (clips from left as --t moves 0 -> 1) */
+.hero-pane--trevas {
+  background-color: #090708;
+  color: #f3ece1;
+  z-index: 2;
+  clip-path: inset(0 0 0 calc((1 - var(--t, 0.5)) * 100%));
+  will-change: clip-path;
+}
+
+.hero-pane__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-pane--luz .hero-pane__bg {
+  object-position: 62% center;
+}
+
+.hero-pane--trevas .hero-pane__bg {
+  object-position: center 44%;
+  transform: translateX(calc((1 - var(--t, 0.5)) * 22%));
+  will-change: transform;
+}
+
+.hero-pane__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-pane--luz .hero-pane__scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(246, 241, 231, 0.92) 0%,
+    rgba(246, 241, 231, 0.72) 42%,
+    rgba(246, 241, 231, 0.25) 100%
+  );
+}
+
+.hero-pane--trevas .hero-pane__scrim {
+  background: linear-gradient(
+    270deg,
+    rgba(8, 6, 7, 0.9) 0%,
+    rgba(8, 6, 7, 0.56) 36%,
+    rgba(8, 6, 7, 0.14) 68%,
+    rgba(8, 6, 7, 0.28) 100%
+  );
+}
+
+/* Vertical twilight seam following the split line */
+.hero-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((1 - var(--t, 0.5)) * 100%);
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(198, 159, 83, 0.75) 18%,
+    rgba(198, 159, 83, 0.75) 82%,
+    transparent 100%
+  );
+  z-index: 3;
+  pointer-events: none;
+  opacity: calc(1 - abs(var(--t, 0.5) - 0.5) * 1.9);
+}
+
+/* Copy blocks positioned cleanly on opposite halves */
+.hero-content {
+  position: relative;
+  z-index: 4;
+  width: min(100% - (var(--gutter) * 2), var(--container-max));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: 3.5rem 9.5rem;
+  pointer-events: none;
+}
+
+.hero-side {
+  max-width: 440px;
+  pointer-events: auto;
+  transition: opacity 260ms ease, transform 360ms var(--ease-editorial);
+}
+
+.hero-side--luz {
+  justify-self: start;
+  text-align: left;
+  color: #1f1b18;
+  opacity: calc(clamp(0, 2 - var(--t, 0.5) * 2, 1));
+}
+
+.hero-side--trevas {
+  justify-self: end;
+  text-align: right;
+  color: #f3ece1;
+  opacity: calc(clamp(0, var(--t, 0.5) * 2, 1));
+}
+
+.hero-side__eyebrow {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+.hero-side--luz .hero-side__eyebrow {
+  color: #7d591a;
+}
+
+.hero-side--trevas .hero-side__eyebrow {
+  color: #d6b16a;
+}
+
+.hero-side__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  letter-spacing: 0.16em;
+  line-height: 1;
+  margin: 0 0 0.7rem;
+}
+
+.hero-side__sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.8vw, 1.48rem);
+  line-height: 1.35;
+  margin: 0 0 0.85rem;
+}
+
+.hero-side__notes {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  margin: 0 0 1.45rem;
+  opacity: 0.88;
+}
+
+/* Central Interactive Draggable Emblem Console */
+.hero-dial-console {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.35rem, 4vh, 2.75rem);
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  width: min(380px, 90vw);
+  text-align: center;
+}
+
+.hero-dial-tagline {
+  margin: 0;
+  padding: 0.28rem 0.9rem;
+  background: rgba(12, 9, 11, 0.68);
+  border: 1px solid rgba(198, 159, 83, 0.35);
+  backdrop-filter: blur(8px);
+  color: #f3ece1;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.dial-rail-wrap {
+  position: relative;
+  width: min(320px, 78vw);
+  height: 112px;
+  display: flex;
+  align-items: center;
+}
+
+.dial-rail {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.dial-rail__line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(246, 241, 231, 0.8) 0%,
+    rgba(198, 159, 83, 0.9) 50%,
+    rgba(198, 159, 83, 0.45) 100%
+  );
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.dial-rail__tick {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #d4af63;
+  background: #110d10;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.dial-rail__tick--left {
+  left: 0%;
+}
+
+.dial-rail__tick--mid {
+  left: 50%;
+}
+
+.dial-rail__tick--right {
+  left: 100%;
+}
+
+/* Generous invisible touch target (112x112) around refined ~86-96px jewel dial */
+.dial-knob {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--t, 0.5) * 100%);
+  transform: translate(-50%, -50%);
+  width: 112px;
+  height: 112px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dial-knob:active {
+  cursor: grabbing;
+}
+
+.dial-hints {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(340px, 84vw);
+  padding: 0.3rem 0.75rem;
+  background: rgba(12, 9, 11, 0.68);
+  border: 1px solid rgba(198, 159, 83, 0.24);
+  backdrop-filter: blur(8px);
+  color: #e7dcc9;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.dial-hint-btn {
+  background: none;
+  border: none;
+  padding: 0.15rem 0.25rem;
+  color: #e2c78d;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.dial-hint-btn:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .hero-twilight {
+    min-height: 690px;
+  }
+
+  .hero-stage {
+    min-height: calc(690px - var(--header-height));
+    align-items: start;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-block: 2rem 13.5rem;
+    align-items: start;
+  }
+
+  .hero-side__title {
+    font-size: 1.65rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-side__sub {
+    font-size: 0.96rem;
+  }
+
+  .hero-side__notes {
+    font-size: 0.76rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-side .btn {
+    padding: 0.62rem 0.82rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+  }
+
+  .hero-dial-console {
+    bottom: 1.15rem;
+  }
+}

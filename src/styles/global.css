@@ -1,0 +1,260 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 180ms linear, color 180ms linear;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Shared Editorial Primitives */
+.container {
+  width: min(100% - (var(--gutter) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.section--bordered {
+  border-top: 1px solid var(--border);
+}
+
+.section-head {
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: clamp(2.75rem, 5vw, 4.25rem);
+}
+
+.section-head--left {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.85rem;
+}
+
+.heading-xl {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+
+.heading-lg {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  line-height: 1.14;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin: 0 0 0.85rem;
+}
+
+.heading-md {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  line-height: 1.22;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.5vw, 1.32rem);
+  font-style: italic;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.prose-muted {
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.alchemical-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem auto 0;
+  max-width: 240px;
+}
+
+.alchemical-divider::before,
+.alchemical-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.alchemical-divider span {
+  color: var(--gold);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+/* Buttons — Luxury Perfumery Restraint */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.92rem 1.75rem;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition:
+    background-color 280ms var(--ease-editorial),
+    border-color 280ms var(--ease-editorial),
+    color 280ms var(--ease-editorial),
+    transform 280ms var(--ease-editorial);
+}
+
+.btn:hover {
+  border-color: var(--gold);
+  background-color: color-mix(in srgb, var(--gold) 10%, transparent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: #14100d;
+  font-weight: 500;
+}
+
+.btn--primary:hover {
+  background-color: var(--gold-soft);
+  border-color: var(--gold-soft);
+  color: #14100d;
+}
+
+.btn--wine {
+  background-color: var(--wine);
+  border-color: rgba(198, 159, 83, 0.42);
+  color: #f3ece1;
+}
+
+.btn--wine:hover {
+  background-color: var(--wine-hover);
+  border-color: var(--trevas-gold);
+}
+
+.btn--luz {
+  background-color: #fbf8f1;
+  border-color: rgba(140, 103, 36, 0.45);
+  color: #1f1b18;
+}
+
+.btn--luz:hover {
+  background-color: #efe7d8;
+  border-color: #8c6724;
+}
+
+.btn--sm {
+  padding: 0.72rem 1.25rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

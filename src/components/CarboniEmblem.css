@@ -1,0 +1,85 @@
+.emblem-adaptive {
+  position: relative;
+  display: inline-block;
+  width: var(--emblem-size, 48px);
+  height: var(--emblem-size, 48px);
+  flex-shrink: 0;
+}
+
+.emblem-adaptive img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.emblem-adaptive__dark {
+  opacity: var(--surface-t, 0.92);
+}
+
+.emblem-adaptive__light {
+  opacity: calc(1 - var(--surface-t, 0.92));
+}
+
+/* Interactive Hero Dial Emblem */
+.dial-emblem {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  user-select: none;
+  pointer-events: none;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 1px color-mix(in srgb, #c69f53 45%, transparent);
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, #fbf8f1 calc((1 - var(--t)) * 100%), #0c090b calc(var(--t) * 100%)) 0%,
+    color-mix(in srgb, #efe6d5 calc((1 - var(--t)) * 100%), #070507 calc(var(--t) * 100%)) 100%
+  );
+  transition: box-shadow 260ms var(--ease-editorial), transform 260ms var(--ease-editorial);
+}
+
+.dial-emblem--dragging {
+  transform: scale(1.06);
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.55),
+    0 0 24px color-mix(in srgb, #e8c77b calc(var(--t) * 35% + 18%), transparent);
+}
+
+.dial-emblem__layer {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.dial-emblem__layer--pearl {
+  opacity: calc(1 - var(--t));
+}
+
+.dial-emblem__layer--dark {
+  opacity: var(--t);
+}
+
+.dial-emblem__celestial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@media (min-width: 768px) {
+  .dial-emblem {
+    width: 96px;
+    height: 96px;
+  }
+}

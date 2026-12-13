@@ -1,0 +1,72 @@
+/* CARBONI — Alquimia Aromática · Design Tokens & Dynamic Theme Interpolation */
+:root {
+  /* Dynamic theme progress: 0 = Luz, 0.5 = Crepúsculo, 1 = Trevas */
+  --t: 0.5;
+  /* Non-linear surface curve so Crepúsculo stays high-contrast dark aristocrat */
+  --surface-t: 0.92;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Cinzel', Georgia, serif;
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Static Brand Palette */
+  --luz-bg: #f6f1e7;
+  --luz-surface: #fbf8f1;
+  --luz-surface-alt: #efe7d8;
+  --luz-ink: #1f1b18;
+  --luz-ink-muted: #5a4d3f;
+  --luz-gold: #8c6724;
+  --luz-gold-soft: #b58d42;
+
+  --trevas-bg: #0a0809;
+  --trevas-surface: #130e11;
+  --trevas-surface-alt: #1b1318;
+  --trevas-ink: #f3ece1;
+  --trevas-ink-muted: #c8b8a2;
+  --trevas-gold: #c69f53;
+  --trevas-gold-soft: #e2c78d;
+
+  --wine: #5e1724;
+  --wine-hover: #7a1f30;
+  --amber: #a66829;
+
+  /* Adaptive Theme Tokens driven by --surface-t */
+  --bg: color-mix(in srgb, var(--luz-bg) calc((1 - var(--surface-t)) * 100%), var(--trevas-bg) calc(var(--surface-t) * 100%));
+  --surface: color-mix(in srgb, var(--luz-surface) calc((1 - var(--surface-t)) * 100%), var(--trevas-surface) calc(var(--surface-t) * 100%));
+  --surface-alt: color-mix(in srgb, var(--luz-surface-alt) calc((1 - var(--surface-t)) * 100%), var(--trevas-surface-alt) calc(var(--surface-t) * 100%));
+  --ink: color-mix(in srgb, var(--luz-ink) calc((1 - var(--surface-t)) * 100%), var(--trevas-ink) calc(var(--surface-t) * 100%));
+  --ink-muted: color-mix(in srgb, var(--luz-ink-muted) calc((1 - var(--surface-t)) * 100%), var(--trevas-ink-muted) calc(var(--surface-t) * 100%));
+  --gold: color-mix(in srgb, var(--luz-gold) calc((1 - var(--surface-t)) * 100%), var(--trevas-gold) calc(var(--surface-t) * 100%));
+  --gold-soft: color-mix(in srgb, var(--luz-gold-soft) calc((1 - var(--surface-t)) * 100%), var(--trevas-gold-soft) calc(var(--surface-t) * 100%));
+
+  --header-bg: color-mix(
+    in srgb,
+    rgba(251, 248, 241, 0.94) calc((1 - var(--surface-t)) * 100%),
+    rgba(11, 9, 10, 0.92) calc(var(--surface-t) * 100%)
+  );
+  --border: color-mix(
+    in srgb,
+    rgba(140, 103, 36, 0.24) calc((1 - var(--surface-t)) * 100%),
+    rgba(198, 159, 83, 0.24) calc(var(--surface-t) * 100%)
+  );
+  --border-strong: color-mix(
+    in srgb,
+    rgba(140, 103, 36, 0.45) calc((1 - var(--surface-t)) * 100%),
+    rgba(198, 159, 83, 0.48) calc(var(--surface-t) * 100%)
+  );
+  --shadow-card: color-mix(
+    in srgb,
+    rgba(31, 27, 24, 0.08) calc((1 - var(--surface-t)) * 100%),
+    rgba(0, 0, 0, 0.45) calc(var(--surface-t) * 100%)
+  );
+
+  /* Layout Rhythm */
+  --container-max: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-py: clamp(4.75rem, 8.5vw, 8rem);
+  --header-height: 112px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
