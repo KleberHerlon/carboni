@@ -187,29 +187,64 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.55rem;
-  width: min(380px, 90vw);
+  gap: 0.65rem;
+  width: min(400px, 92vw);
   text-align: center;
 }
 
 .hero-dial-tagline {
   margin: 0;
-  padding: 0.28rem 0.9rem;
-  background: rgba(12, 9, 11, 0.68);
-  border: 1px solid rgba(198, 159, 83, 0.35);
-  backdrop-filter: blur(8px);
-  color: #f3ece1;
-  font-size: 0.62rem;
+  padding: 0.34rem 1.05rem;
+  background: color-mix(
+    in srgb,
+    rgba(251, 248, 241, 0.92) calc((1 - var(--surface-t, 0.92)) * 100%),
+    rgba(10, 8, 9, 0.88) calc(var(--surface-t, 0.92) * 100%)
+  );
+  border: 1px solid color-mix(
+    in srgb,
+    rgba(31, 27, 24, 0.35) calc((1 - var(--surface-t, 0.92)) * 100%),
+    rgba(229, 193, 112, 0.55) calc(var(--surface-t, 0.92) * 100%)
+  );
+  backdrop-filter: blur(10px);
+  color: color-mix(
+    in srgb,
+    #1f1b18 calc((1 - var(--surface-t, 0.92)) * 100%),
+    #f5efe4 calc(var(--surface-t, 0.92) * 100%)
+  );
+  font-size: 0.64rem;
+  font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
 }
 
 .dial-rail-wrap {
   position: relative;
-  width: min(320px, 78vw);
-  height: 112px;
+  width: min(336px, 82vw);
+  height: 120px;
   display: flex;
   align-items: center;
+}
+
+.dial-rail-shell {
+  width: 100%;
+  height: 36px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  background: color-mix(
+    in srgb,
+    rgba(251, 248, 241, 0.9) calc((1 - var(--surface-t, 0.92)) * 100%),
+    rgba(10, 8, 9, 0.86) calc(var(--surface-t, 0.92) * 100%)
+  );
+  border: 1px solid color-mix(
+    in srgb,
+    rgba(31, 27, 24, 0.32) calc((1 - var(--surface-t, 0.92)) * 100%),
+    rgba(224, 186, 108, 0.58) calc(var(--surface-t, 0.92) * 100%)
+  );
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 .dial-rail {
@@ -223,23 +258,30 @@
 
 .dial-rail__line {
   width: 100%;
-  height: 1px;
+  height: 2px;
   background: linear-gradient(
     90deg,
-    rgba(246, 241, 231, 0.8) 0%,
-    rgba(198, 159, 83, 0.9) 50%,
-    rgba(198, 159, 83, 0.45) 100%
+    color-mix(in srgb, #1f1b18 calc((1 - var(--surface-t, 0.92)) * 100%), #f3ece1 calc(var(--surface-t, 0.92) * 100%)) 0%,
+    color-mix(in srgb, #8c6118 calc((1 - var(--surface-t, 0.92)) * 100%), #e4c06e calc(var(--surface-t, 0.92) * 100%)) 50%,
+    color-mix(in srgb, #5a4d3f calc((1 - var(--surface-t, 0.92)) * 100%), #c69f53 calc(var(--surface-t, 0.92) * 100%)) 100%
   );
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
 
 .dial-rail__tick {
   position: absolute;
   top: 50%;
-  width: 7px;
-  height: 7px;
-  border: 1px solid #d4af63;
-  background: #110d10;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid color-mix(
+    in srgb,
+    #8c6118 calc((1 - var(--surface-t, 0.92)) * 100%),
+    #f0cc7a calc(var(--surface-t, 0.92) * 100%)
+  );
+  background: color-mix(
+    in srgb,
+    #fbf8f1 calc((1 - var(--surface-t, 0.92)) * 100%),
+    #110d10 calc(var(--surface-t, 0.92) * 100%)
+  );
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
@@ -255,14 +297,14 @@
   left: 100%;
 }
 
-/* Generous invisible touch target (112x112) around refined ~86-96px jewel dial */
+/* Generous invisible touch target (120x120) around refined ~92-106px jewel dial */
 .dial-knob {
   position: absolute;
   top: 50%;
   left: calc(var(--t, 0.5) * 100%);
   transform: translate(-50%, -50%);
-  width: 112px;
-  height: 112px;
+  width: 120px;
+  height: 120px;
   padding: 0;
   border: none;
   background: transparent;
@@ -281,29 +323,52 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(340px, 84vw);
-  padding: 0.3rem 0.75rem;
-  background: rgba(12, 9, 11, 0.68);
-  border: 1px solid rgba(198, 159, 83, 0.24);
-  backdrop-filter: blur(8px);
-  color: #e7dcc9;
-  font-size: 0.6rem;
+  width: min(356px, 86vw);
+  padding: 0.36rem 0.9rem;
+  background: color-mix(
+    in srgb,
+    rgba(251, 248, 241, 0.92) calc((1 - var(--surface-t, 0.92)) * 100%),
+    rgba(10, 8, 9, 0.88) calc(var(--surface-t, 0.92) * 100%)
+  );
+  border: 1px solid color-mix(
+    in srgb,
+    rgba(31, 27, 24, 0.35) calc((1 - var(--surface-t, 0.92)) * 100%),
+    rgba(229, 193, 112, 0.48) calc(var(--surface-t, 0.92) * 100%)
+  );
+  backdrop-filter: blur(10px);
+  color: color-mix(
+    in srgb,
+    #1f1b18 calc((1 - var(--surface-t, 0.92)) * 100%),
+    #f5efe4 calc(var(--surface-t, 0.92) * 100%)
+  );
+  font-size: 0.62rem;
+  font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
 }
 
 .dial-hint-btn {
   background: none;
   border: none;
-  padding: 0.15rem 0.25rem;
-  color: #e2c78d;
-  font-size: 0.6rem;
+  padding: 0.15rem 0.3rem;
+  color: color-mix(
+    in srgb,
+    #825710 calc((1 - var(--surface-t, 0.92)) * 100%),
+    #f0cc7a calc(var(--surface-t, 0.92) * 100%)
+  );
+  font-size: 0.62rem;
+  font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 .dial-hint-btn:hover {
-  color: #ffffff;
+  color: color-mix(
+    in srgb,
+    #1f1b18 calc((1 - var(--surface-t, 0.92)) * 100%),
+    #ffffff calc(var(--surface-t, 0.92) * 100%)
+  );
 }
 
 @media (max-width: 767px) {

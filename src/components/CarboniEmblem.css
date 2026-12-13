@@ -24,32 +24,66 @@
   opacity: calc(1 - var(--surface-t, 0.92));
 }
 
-/* Interactive Hero Dial Emblem */
+/* Interactive Hero Dial Emblem — High-contrast Jewelry Bezel */
 .dial-emblem {
+  --dark-mix: 1;
   position: relative;
-  width: 86px;
-  height: 86px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   user-select: none;
   pointer-events: none;
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.45),
-    0 0 0 1px color-mix(in srgb, #c69f53 45%, transparent);
   background: radial-gradient(
     circle at center,
-    color-mix(in srgb, #fbf8f1 calc((1 - var(--t)) * 100%), #0c090b calc(var(--t) * 100%)) 0%,
-    color-mix(in srgb, #efe6d5 calc((1 - var(--t)) * 100%), #070507 calc(var(--t) * 100%)) 100%
+    color-mix(in srgb, #fdfbf6 calc((1 - var(--dark-mix)) * 100%), #080607 calc(var(--dark-mix) * 100%)) 0%,
+    color-mix(in srgb, #efe4cf calc((1 - var(--dark-mix)) * 100%), #050405 calc(var(--dark-mix) * 100%)) 100%
   );
-  transition: box-shadow 260ms var(--ease-editorial), transform 260ms var(--ease-editorial);
+  border: 2px solid color-mix(
+    in srgb,
+    rgba(27, 22, 18, 0.9) calc((1 - var(--dark-mix)) * 100%),
+    rgba(229, 193, 112, 0.88) calc(var(--dark-mix) * 100%)
+  );
+  box-shadow:
+    0 0 0 3px color-mix(
+      in srgb,
+      rgba(251, 248, 241, 0.88) calc((1 - var(--dark-mix)) * 100%),
+      rgba(10, 8, 9, 0.9) calc(var(--dark-mix) * 100%)
+    ),
+    0 0 0 4.5px color-mix(
+      in srgb,
+      rgba(154, 108, 25, 0.72) calc((1 - var(--dark-mix)) * 100%),
+      rgba(229, 193, 112, 0.42) calc(var(--dark-mix) * 100%)
+    ),
+    0 12px 30px color-mix(
+      in srgb,
+      rgba(24, 18, 12, 0.36) calc((1 - var(--dark-mix)) * 100%),
+      rgba(0, 0, 0, 0.75) calc(var(--dark-mix) * 100%)
+    ),
+    0 0 26px color-mix(
+      in srgb,
+      rgba(154, 108, 25, 0.14) calc((1 - var(--dark-mix)) * 100%),
+      rgba(229, 193, 112, 0.36) calc(var(--dark-mix) * 100%)
+    );
+  transition: box-shadow 240ms var(--ease-editorial), transform 240ms var(--ease-editorial);
 }
 
 .dial-emblem--dragging {
-  transform: scale(1.06);
+  transform: scale(1.07);
   box-shadow:
-    0 16px 42px rgba(0, 0, 0, 0.55),
-    0 0 24px color-mix(in srgb, #e8c77b calc(var(--t) * 35% + 18%), transparent);
+    0 0 0 3px color-mix(
+      in srgb,
+      rgba(251, 248, 241, 0.95) calc((1 - var(--dark-mix)) * 100%),
+      rgba(10, 8, 9, 0.95) calc(var(--dark-mix) * 100%)
+    ),
+    0 0 0 5px color-mix(
+      in srgb,
+      rgba(154, 108, 25, 0.92) calc((1 - var(--dark-mix)) * 100%),
+      rgba(242, 210, 131, 0.75) calc(var(--dark-mix) * 100%)
+    ),
+    0 16px 38px rgba(0, 0, 0, 0.65),
+    0 0 34px rgba(229, 193, 112, 0.48);
 }
 
 .dial-emblem__layer {
@@ -59,14 +93,6 @@
   height: calc(100% - 4px);
   object-fit: contain;
   border-radius: 50%;
-}
-
-.dial-emblem__layer--pearl {
-  opacity: calc(1 - var(--t));
-}
-
-.dial-emblem__layer--dark {
-  opacity: var(--t);
 }
 
 .dial-emblem__celestial {
@@ -79,7 +105,7 @@
 
 @media (min-width: 768px) {
   .dial-emblem {
-    width: 96px;
-    height: 96px;
+    width: 106px;
+    height: 106px;
   }
 }

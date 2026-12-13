@@ -193,11 +193,13 @@ export const HeroTwilight: React.FC = () => {
           <p className="hero-dial-tagline">DUAS JORNADAS OLFATIVAS</p>
 
           <div className="dial-rail-wrap">
-            <div ref={railRef} className="dial-rail" onClick={handleRailClick} aria-hidden="true">
-              <div className="dial-rail__line" />
-              <span className="dial-rail__tick dial-rail__tick--left" />
-              <span className="dial-rail__tick dial-rail__tick--mid" />
-              <span className="dial-rail__tick dial-rail__tick--right" />
+            <div className="dial-rail-shell">
+              <div ref={railRef} className="dial-rail" onClick={handleRailClick} aria-hidden="true">
+                <div className="dial-rail__line" />
+                <span className="dial-rail__tick dial-rail__tick--left" />
+                <span className="dial-rail__tick dial-rail__tick--mid" />
+                <span className="dial-rail__tick dial-rail__tick--right" />
+              </div>
             </div>
 
             <button
