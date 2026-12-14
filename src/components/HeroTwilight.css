@@ -50,11 +50,11 @@
 }
 
 .hero-pane--luz .hero-pane__bg {
-  object-position: 50% 34%;
+  object-position: 50% 46%;
 }
 
 .hero-pane--trevas .hero-pane__bg {
-  object-position: 50% 34%;
+  object-position: 50% 46%;
 }
 
 .hero-pane__scrim {
@@ -384,7 +384,7 @@
 
   .hero-pane--luz .hero-pane__bg,
   .hero-pane--trevas .hero-pane__bg {
-    object-position: 50% 38%;
+    object-position: 50% 45%;
   }
 
   .hero-content {
